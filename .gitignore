@@ -1,0 +1,13 @@
+# Jarvis Hub
+hub/.venv/
+hub/runtime/
+__pycache__/
+*.pyc
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+hub/downloads/*.apk

@@ -1,0 +1,78 @@
+# ─────────────────────────────────────────────────────────────
+#  JARVIS settings. Most day-to-day options (proactivity, quiet hours,
+#  news topics, city, email, AI provider…) are easier to change in the
+#  Command Center > Settings. Edit this file for the rest, then restart Jarvis.
+# ─────────────────────────────────────────────────────────────
+
+[persona]
+name = "JARVIS"
+address = "sir"                  # how Jarvis addresses you ("sir", "boss", your name…)
+
+[brain]
+# "lite" = talk straight to an AI provider (light: ~300 MB RAM). "openjarvis" = full local OpenJarvis server.
+mode = "lite"
+# groq (free tier) | gemini (free tier) | anthropic (Claude, paid, best at PC control) | openai | openrouter | ollama (local)
+provider = "gemini"               # main brain: gemini (free) | groq | anthropic | openai | openrouter | ollama; any others with keys are automatic backups
+model = ""                       # blank = pick a good model automatically
+background_model = ""            # optional cheaper/faster model for background jobs
+base_url = ""                    # only for custom OpenAI-compatible servers
+tool_routing = "auto"            # auto = send only relevant tools (keeps free tiers happy) | all
+engine = ""                      # openjarvis mode only: cloud | ollama (blank = your OpenJarvis setting)
+
+[openjarvis]                     # used only when brain.mode = "openjarvis"
+launch = true
+command = "jarvis"
+port = 8010
+api_key = ""
+agent = "orchestrator"
+extra_tools = ""
+
+[voice]
+enabled = true
+wake_engine = "auto"             # auto | porcupine ("Jarvis") | openwakeword ("Hey Jarvis")
+picovoice_access_key = ""        # free at console.picovoice.ai; enables plain "Jarvis"
+wake_sensitivity = 0.5           # 0..1, higher = triggers more easily
+hotkey = "<ctrl>+<alt>+j"        # push-to-talk / interrupt
+language = "en"                  # speech-to-text language ("" = auto-detect)
+stt = "auto"                     # auto (Groq/OpenAI cloud Whisper if you have a key, else local) | groq | openai | local
+local_stt_model = "base.en"      # local Whisper size: tiny.en (lightest) | base.en | small.en (most accurate)
+tts = "edge"                     # edge (natural online voice) | windows (offline built-in voice) | openjarvis
+edge_voice = "en-GB-RyanNeural"  # try en-GB-ThomasNeural, en-IN-PrabhatNeural, en-US-GuyNeural…
+voice_id = "bm_george"           # OpenJarvis/Kokoro voice (openjarvis mode)
+follow_up_seconds = 5            # keep listening briefly after a reply, no wake word needed
+follow_up = "smart"              # smart = keep listening only after Jarvis asks you something | always | off
+barge_in = true                  # say the wake word while Jarvis talks to interrupt
+max_utterance_seconds = 20
+input_device = ""                # blank = default microphone
+
+[presence]
+away_after_seconds = 300         # no keyboard/mouse input for this long = away
+webcam = false                   # also check the webcam for a face (only while you're idle)
+greet_on_return = true
+
+[advisor]
+enabled = false                  # glance at the screen and offer tips (also toggled by voice)
+interval_minutes = 10
+
+[vision]
+backend = "auto"                 # auto (use your AI provider) | anthropic | ollama | off
+model = ""                       # blank = automatic
+anthropic_model = "claude-haiku-5-5"
+ollama_model = "qwen2.5vl:3b"
+ollama_url = "http://127.0.0.1:11434"
+
+[hud]
+enabled = true                   # the arc-reactor orb in the corner of the screen
+corner = "bottom-right"          # bottom-right | bottom-left | top-right | top-left
+
+[gateway]
+host = "0.0.0.0"                 # phone link; protected by the pairing token
+port = 8765                      # Command Center: http://127.0.0.1:8765/
+mcp_port = 8766                  # openjarvis mode only (local tool server)
+
+[safety]
+autonomy = "balanced"            # balanced = only risky actions ask | careful = ask more often
+confirm_timeout_seconds = 30
+
+[research]
+engine = "auto"                  # auto (Claude Code on your Claude plan, else Codex/ChatGPT, else built-in) | claude | codex | builtin

@@ -1,0 +1,2 @@
+# Optional: offline speech recognition (adds ~150 MB RAM while listening; unloads when idle)
+faster-whisper>=1.0

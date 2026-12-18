@@ -7,6 +7,9 @@ on:
     paths: ["android/**", ".github/workflows/build-android.yml"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,3 +31,10 @@ jobs:
         with:
           name: jarvis-android-apk
           path: android/app/build/outputs/apk/release/app-release.apk
+      # Also keep the newest APK on the "apk" branch (handy for installing and for Jarvis's own updater).
+      - name: Publish to the apk branch
+        run: |
+          mkdir -p /tmp/out && cp android/app/build/outputs/apk/release/app-release.apk /tmp/out/jarvis.apk
+          cd /tmp/out && git init -q -b apk && git add jarvis.apk
+          git -c user.name="Jarvis build" -c user.email="actions@users.noreply.github.com" commit -qm "Jarvis app build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk

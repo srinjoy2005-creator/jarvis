@@ -608,7 +608,7 @@ function ring(v, label, col) {
 }
 function wSystem() {
   const s = S.system; if (!s) return `<div class="empty">Reading sensors…</div>`;
-  return `<div class="meters">${ring(s.cpu, "CPU")}${ring(s.ram, "Memory", "#a78bfa")}${ring(s.disk_pct, "Disk", "#ffb547")}${ring(s.battery, s.plugged ? "Battery ⚡" : "Battery", "#5dffb0")}</div>
+  return `<div class="meters">${ring(s.cpu, "CPU")}${ring(s.ram, "Memory", "#2f6bff")}${ring(s.disk_pct, "Disk", "#ffb547")}${ring(s.battery, s.plugged ? "Battery ⚡" : "Battery", "#5dffb0")}</div>
     <div class="small muted" style="margin-top:6px">${s.disk_free_gb} GB free · up ${s.uptime_h} h</div>`;
 }
 function wLaunch() {
@@ -837,7 +837,7 @@ function updateDeck() {
   $("#deckStatus").innerHTML = `${esc(st.locked ? "PC locked" : st.present ? "You're at the PC" : "You're away")}<br><span class="muted">${st.phone_connected ? "Phone linked" : "Phone not linked"} · ${esc((st.brain && st.brain.provider) || "")}</span>`;
   const q = $("#quietBtn"); if (q) { q.classList.toggle("on", !!st.quiet_mode); q.innerHTML = `${icon("moon", 14)} ${st.quiet_mode ? "Quiet: on" : "Quiet"}`; }
   const s = S.system || {};
-  $("#deckGauges").innerHTML = gauge(s.cpu, "CPU", accentCol()) + gauge(s.ram, "RAM", "#a78bfa") + gauge(s.battery, s.plugged ? "PWR ⚡" : "PWR", "#4dffd2");
+  $("#deckGauges").innerHTML = gauge(s.cpu, "CPU", accentCol()) + gauge(s.ram, "RAM", "#2f6bff") + gauge(s.battery, s.plugged ? "PWR ⚡" : "PWR", "#4dffd2");
   const m = (S.media && S.media.now) || {};
   $("#deckMusic").innerHTML = `<div class="np"><div class="art ${m.playing ? "" : "paused"}"></div><div style="min-width:0;flex:1">
       <div class="t">${esc(m.title || "Nothing playing")}${m.playing ? '<span class="eq"><i></i><i></i><i></i></span>' : ""}</div><div class="a">${esc(m.artist || (S.media && S.media.spotify && S.media.spotify.connected ? "Spotify connected" : "Say “play …”"))}</div></div></div>

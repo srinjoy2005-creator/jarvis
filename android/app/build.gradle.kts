@@ -14,15 +14,25 @@ android {
         applicationId = "com.jarvis.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "3.0"
+    }
+
+    signingConfigs {
+        // Personal sideloaded app: one fixed key (kept in this private repo) so every new build
+        // installs over the previous one without uninstalling.
+        create("jarvis") {
+            storeFile = file("jarvis.keystore")
+            storePassword = "jarvisapp"
+            keyAlias = "jarvis"
+            keyPassword = "jarvisapp"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Personal sideloaded app: sign release builds with the debug key so they install directly.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("jarvis")
         }
     }
     compileOptions {

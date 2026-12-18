@@ -124,7 +124,7 @@ class HUD:
                                    style="arc", outline="#38d6ff", width=max(1, int(2 * k)), tags=("orb",)) for _ in range(4)]
         self.ring_in = c.create_oval(0, 0, 1, 1, outline="#38d6ff", width=max(1, int(1.5 * k)), tags=("orb",))
         self.core = [c.create_oval(0, 0, 1, 1, outline="", fill="#000", tags=("orb",)) for _ in range(3)]
-        self.tri = c.create_polygon(0, 0, 0, 0, 0, 0, fill="", outline="#bff7ff", width=1, tags=("orb",))
+        self.tri = c.create_polygon(*([0, 0] * 6), fill="", outline="#bff7ff", width=1, tags=("orb",))
         self._show_card(False)
 
     def _show_card(self, on: bool):
@@ -177,8 +177,8 @@ class HUD:
             c.itemconfigure(o, fill=fill)
         tr = R * 0.24 * (0.9 + 0.2 * lv)
         a = -t * speed * 0.8
-        c.coords(self.tri, *[v for j in range(3) for v in (cx + tr * math.cos(a + j * 2.094),
-                                                           cy + tr * math.sin(a + j * 2.094))])
+        c.coords(self.tri, *[v for j in range(6) for v in (cx + tr * math.cos(a + j * 1.0472),
+                                                           cy + tr * math.sin(a + j * 1.0472))])
 
     # ── thread-safe API (same as before) ──
     def _post(self, fn, *args):

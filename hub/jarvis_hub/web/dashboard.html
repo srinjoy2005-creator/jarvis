@@ -785,10 +785,10 @@ function drawReactor(cv, t) {
   const cr = R * (.3 + .05 * rLevel), g2 = c.createRadialGradient(0, 0, 0, 0, 0, cr);
   g2.addColorStop(0, "#ffffff"); g2.addColorStop(.25, "#e8fdff"); g2.addColorStop(.55, col); g2.addColorStop(1, "transparent");
   c.globalAlpha = .55 + .45 * rLevel; c.shadowBlur = R * .2; c.shadowColor = col; c.fillStyle = g2; c.beginPath(); c.arc(0, 0, cr, 0, Math.PI * 2); c.fill();
-  // Mark-VI triangle
+  // hexagonal core frame
   c.save(); c.rotate(-T * speed * .5); c.globalAlpha = .9; c.shadowBlur = R * .04; c.lineWidth = R * .012; c.strokeStyle = "#dffcff";
   const tr = R * (.2 + .02 * rLevel); c.beginPath();
-  for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2.094; k ? c.lineTo(Math.cos(a) * tr, Math.sin(a) * tr) : c.moveTo(Math.cos(a) * tr, Math.sin(a) * tr); }
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; k ? c.lineTo(Math.cos(a) * tr, Math.sin(a) * tr) : c.moveTo(Math.cos(a) * tr, Math.sin(a) * tr); }
   c.closePath(); c.stroke(); c.restore();
   c.restore(); c.globalAlpha = 1; c.shadowBlur = 0;
 }
